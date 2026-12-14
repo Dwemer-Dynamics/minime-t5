@@ -24,10 +24,9 @@ if pytorch_gpu_available; then
 else
   python -m pip install --no-cache-dir --upgrade torch --index-url https://download.pytorch.org/whl/cpu || exit 1
 fi
-python -m pip install --no-cache-dir -r requirements.txt
-if [ $? -ne 0 ]; then
-  echo "Pip install failed."
-  read -p "Press Ctrl+C to exit."
+if ! python -m pip install --no-cache-dir -r requirements.txt; then
+  echo "Pip install failed. MiniMe-T5 was not installed."
+  exit 1
 fi
 
 ./conf.sh
